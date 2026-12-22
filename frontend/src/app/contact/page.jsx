@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function ContactPage() { return <><main className="wrap contact-page"><nav aria-label="Breadcrumb"><Link href="/">Home</Link> / <span aria-current="page">Contact</span></nav><h1>Contact us</h1><p>Have a question about KrishiNest-AI? Get in touch with our team.</p><a className="landing-button primary" href="mailto:support@krishinest.ai">Email our team</a></main></>; }

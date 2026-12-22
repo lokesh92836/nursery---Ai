@@ -1,0 +1,182 @@
+@import "./landing.css";
+
+/* Google Translate adds a fixed banner and offsets the page when active. */
+iframe.goog-te-banner-frame,
+iframe.skiptranslate,
+iframe.VIpgJd-ZVi9od-ORHb-OEVmcd,
+body > .skiptranslate,
+.goog-te-banner-frame,
+.goog-te-balloon-frame,
+#goog-gt-tt,
+.goog-te-spinner-pos,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf {
+  display: none !important;
+}
+
+body {
+  top: 0 !important;
+}
+
+.public-header.nav-transparent {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.public-header.nav-transparent.scrolled {
+  background: rgb(255 255 255 / 88%);
+  border-color: #e2e8e3;
+  backdrop-filter: blur(16px);
+}
+
+.nav-brand {
+  flex-shrink: 0;
+}
+
+.nav-logo {
+  display: block;
+  width: 205px;
+  height: auto;
+  max-height: 62px;
+  object-fit: contain;
+}
+
+@media (max-width: 1100px) {
+  .nav-logo {
+    width: 175px;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-logo {
+    width: 145px;
+    max-height: 50px;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav-language:not(.mobile-language-select) {
+    display: none;
+  }
+
+  .mobile-language-select {
+    display: flex;
+    width: fit-content;
+    margin-bottom: 4px;
+  }
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root {
+  --font-sans: "Mona Sans Variable",
+    "Noto Sans Telugu",
+    "Noto Sans Devanagari",
+    sans-serif;
+
+  --primary: #0A5030;
+  --primary-hover: #12633E;
+  --primary-dark: #063820;
+  --primary-foreground: #FFFFFF;
+
+  --background: #F7F9F7;
+  --surface: #FFFFFF;
+  --sidebar: #0A5030;
+  --accent: #DCEEE3;
+  --foreground: #17251D;
+  --muted-foreground: #64748B;
+  --border: #E2E8E3;
+  --danger: #B42318;
+
+  --radius: 10px;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    background: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Headings use Mona Sans; body copy keeps the existing font. */
+  h1 {
+    font-family: "Mona Sans Variable", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Mona Sans Variable", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  /* Navigation and buttons */
+  nav a,
+  nav button,
+  button {
+    font-family: var(--font-sans);
+    font-weight: 500;
+  }
+
+  /* Tables, inputs, chatbot and notifications */
+  table,
+  td,
+  input,
+  textarea,
+  select {
+    font-family: var(--font-sans);
+    font-weight: 400;
+  }
+}
+
+/* Dashboard statistics */
+.font-stat {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars for tables and sidebar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5CE;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A39B;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
